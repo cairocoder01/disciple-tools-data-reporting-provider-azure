@@ -40,7 +40,7 @@ function dt_data_reporting_provider_azure_plugin() {
      * Check if the Disciple.Tools theme is loaded and is the latest required version
      */
     $is_theme_dt = class_exists( 'Disciple_Tools' );
-    if ( $is_theme_dt && version_compare( $version, $dt_data_reporting_provider_azure_required_dt_theme_version, "<" ) ) {
+    if ( $is_theme_dt && version_compare( $version, $dt_data_reporting_provider_azure_required_dt_theme_version, '<' ) ) {
         add_action( 'admin_notices', 'dt_data_reporting_provider_azure_plugin_hook_admin_notice' );
         add_action( 'wp_ajax_dismissed_notice_handler', 'dt_hook_ajax_notice_handler' );
         return false;
@@ -125,7 +125,7 @@ class DT_Data_Reporting_Provider_Azure_Plugin {
      * @return void
      */
     private function __construct() {
-        add_action( "admin_head", array( $this, "add_styles" ) );
+        add_action( 'admin_head', array( $this, 'add_styles' ) );
     }
 
     public function add_styles() {
@@ -176,7 +176,6 @@ class DT_Data_Reporting_Provider_Azure_Plugin {
         // Admin and settings variables
         $this->token             = 'dt_data_reporting_provider_azure_plugin';
         $this->version             = '1.0.1';
-
     }
 
     /**
@@ -206,7 +205,7 @@ class DT_Data_Reporting_Provider_Azure_Plugin {
      * @param $providers
      * @return mixed
      */
-    public function data_reporting_providers( $providers) {
+    public function data_reporting_providers( $providers ) {
         $providers ['azure'] = [
             'name' => 'Azure',
             'flatten' => true,
@@ -263,21 +262,21 @@ class DT_Data_Reporting_Provider_Azure_Plugin {
                 'message' => "A Storage Account Container has not been set. Please update in <a href='$settings_link'>Settings</a>",
             ];
         } else {
-            $columns = array_map(function ( $column) {
+            $columns = array_map(function ( $column ) {
                 return $column['name'];
             }, $columns);
             // TODO: do not hardcode maxmemory value
             $csv = fopen( 'php://temp/maxmemory:' . ( 100 * 1024 * 1024 ), 'r+' );
             fputcsv( $csv, $columns );
             // loop over the rows, outputting them
-            foreach ($rows as $row) {
+            foreach ( $rows as $row ) {
                 fputcsv( $csv, $row );
             }
             rewind( $csv );
             $content = stream_get_contents( $csv );
             // Azure specifics
-            $blob_name = "{$type}_" . strval( gmdate( 'Ymdhi', time() ) ) . ".csv";
-            $connection_string = "DefaultEndpointsProtocol=https;AccountName=" . $storage_account . ";AccountKey=" . $storage_account_key . ";EndpointSuffix=core.windows.net";
+            $blob_name = "{$type}_" . strval( gmdate( 'Ymdhi', time() ) ) . '.csv';
+            $connection_string = 'DefaultEndpointsProtocol=https;AccountName=' . $storage_account . ';AccountKey=' . $storage_account_key . ';EndpointSuffix=core.windows.net';
             $blob_client = MicrosoftAzure\Storage\Blob\BlobRestProxy::createBlobService( $connection_string );
             // TODO: RBAC Support
             //$aadtoken = "";
@@ -290,7 +289,7 @@ class DT_Data_Reporting_Provider_Azure_Plugin {
                     'type' => 'success',
                     'message' => "$blob_name successfully uploaded to Azure Blob",
                 ];
-            } catch (MicrosoftAzure\Storage\Common\Exceptions\ServiceException $e) {
+            } catch ( MicrosoftAzure\Storage\Common\Exceptions\ServiceException $e ) {
                 $code = $e->getCode();
                 $error_message = $e->getMessage();
                 $result['messages'][] = [
@@ -522,7 +521,6 @@ class DT_Data_Reporting_Provider_Azure_Plugin {
         if ( !empty( $role ) ) {
             $role->add_cap( 'manage_dt' ); // gives access to dt plugin options
         }
-
     }
 
     /**
@@ -590,7 +588,7 @@ class DT_Data_Reporting_Provider_Azure_Plugin {
      * @access public
      */
     public function __call( $method = '', $args = array() ) {
-        _doing_it_wrong( "dt_data_reporting_provider_azure_plugin::" . esc_html( $method ), 'Method does not exist.', '0.1' );
+        _doing_it_wrong( 'dt_data_reporting_provider_azure_plugin::' . esc_html( $method ), 'Method does not exist.', '0.1' );
         unset( $method, $args );
         return null;
     }
@@ -605,8 +603,8 @@ function dt_data_reporting_provider_azure_plugin_hook_admin_notice() {
     global $dt_data_reporting_provider_azure_required_dt_theme_version;
     $wp_theme = wp_get_theme();
     $current_version = $wp_theme->version;
-    $message = __( "'Disciple.Tools - Data Reporting Azure Provider' plugin requires 'Disciple.Tools' theme to work. Please activate 'Disciple.Tools' theme or make sure it is latest version.", "disciple-tools-data-reporting-provider-azure" );
-    if ( $wp_theme->get_template() === "disciple-tools-theme" ){
+    $message = __( "'Disciple.Tools - Data Reporting Azure Provider' plugin requires 'Disciple.Tools' theme to work. Please activate 'Disciple.Tools' theme or make sure it is latest version.", 'disciple-tools-data-reporting-provider-azure' );
+    if ( $wp_theme->get_template() === 'disciple-tools-theme' ){
         $message .= sprintf( esc_html__( 'Current Disciple.Tools version: %1$s, required version: %2$s', 'disciple-tools-data-reporting-provider-azure' ), esc_html( $current_version ), esc_html( $dt_data_reporting_provider_azure_required_dt_theme_version ) );
     }
     // Check if it's been dismissed...
@@ -635,11 +633,11 @@ function dt_data_reporting_provider_azure_plugin_hook_admin_notice() {
 /**
  * AJAX handler to store the state of dismissible notices.
  */
-if ( !function_exists( "dt_hook_ajax_notice_handler" )){
+if ( !function_exists( 'dt_hook_ajax_notice_handler' ) ){
     function dt_hook_ajax_notice_handler(){
         check_ajax_referer( 'wp_rest_dismiss', 'security' );
-        if ( isset( $_POST["type"] ) ){
-            $type = sanitize_text_field( wp_unslash( $_POST["type"] ) );
+        if ( isset( $_POST['type'] ) ){
+            $type = sanitize_text_field( wp_unslash( $_POST['type'] ) );
             update_option( 'dismissed-' . $type, true );
         }
     }

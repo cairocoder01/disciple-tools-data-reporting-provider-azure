@@ -13,9 +13,12 @@
         "squizlabs/php_codesniffer": "^3.13.6"
     },
     "require": {
-        "microsoft/azure-storage-blob": "*"
+        "microsoft/azure-storage-blob": "^1.5"
     },
     "config": {
+        "platform": {
+            "php": "8.2"
+        },
         "allow-plugins": {
             "dealerdirect/phpcodesniffer-composer-installer": true
         }

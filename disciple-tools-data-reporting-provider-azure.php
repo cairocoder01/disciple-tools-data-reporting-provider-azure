@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: Disciple Tools - Data Reporting Azure Provider
+ * Plugin Name: Disciple.Tools - Data Reporting Azure Provider
  * Plugin URI: https://github.com/cairocoder01/disciple-tools-data-reporting-provider-azure
- * Description: Disciple Tools - Data Reporting Azure Provider add the Azure provider to the Disciple Tools Data Reporting plugin
+ * Description: Disciple.Tools - Data Reporting Azure Provider adds the Azure provider to the Disciple.Tools Data Reporting plugin
  * Text Domain: disciple-tools-data-reporting-provider-azure
  * Domain Path: /languages
  * Version:  1.0.1
@@ -517,7 +517,7 @@ class DT_Data_Reporting_Provider_Azure_Plugin {
     public static function activation() {
 
         // Confirm 'Administrator' has 'manage_dt' privilege. This is key in 'remote' configuration when
-        // Disciple Tools theme is not installed, otherwise this will already have been installed by the Disciple Tools Theme
+        // Disciple.Tools theme is not installed, otherwise this will already have been installed by the Disciple.Tools Theme
         $role = get_role( 'administrator' );
         if ( !empty( $role ) ) {
             $role->add_cap( 'manage_dt' ); // gives access to dt plugin options
@@ -605,9 +605,9 @@ function dt_data_reporting_provider_azure_plugin_hook_admin_notice() {
     global $dt_data_reporting_provider_azure_required_dt_theme_version;
     $wp_theme = wp_get_theme();
     $current_version = $wp_theme->version;
-    $message = __( "'Disciple Tools - Data Reporting Provider Azure' plugin requires 'Disciple Tools' theme to work. Please activate 'Disciple Tools' theme or make sure it is latest version.", "disciple-tools-data-reporting-provider-azure" );
+    $message = __( "'Disciple.Tools - Data Reporting Azure Provider' plugin requires 'Disciple.Tools' theme to work. Please activate 'Disciple.Tools' theme or make sure it is latest version.", "disciple-tools-data-reporting-provider-azure" );
     if ( $wp_theme->get_template() === "disciple-tools-theme" ){
-        $message .= sprintf( esc_html__( 'Current Disciple Tools version: %1$s, required version: %2$s', 'disciple-tools-data-reporting-provider-azure' ), esc_html( $current_version ), esc_html( $dt_data_reporting_provider_azure_required_dt_theme_version ) );
+        $message .= sprintf( esc_html__( 'Current Disciple.Tools version: %1$s, required version: %2$s', 'disciple-tools-data-reporting-provider-azure' ), esc_html( $current_version ), esc_html( $dt_data_reporting_provider_azure_required_dt_theme_version ) );
     }
     // Check if it's been dismissed...
     if ( ! get_option( 'dismissed-dt-data-reporting-provider-azure', false ) ) { ?>

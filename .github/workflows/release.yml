@@ -29,7 +29,7 @@ jobs:
       - name: Build project
         run: |
           mkdir disciple-tools-data-reporting-provider-azure
-          cp -r disciple-tools-data-reporting-provider-azure.php LICENSE SECURITY.md includes languages vendor disciple-tools-data-reporting-provider-azure/
+          cp -r disciple-tools-data-reporting-provider-azure.php LICENSE SECURITY.md languages vendor disciple-tools-data-reporting-provider-azure/
           zip -r disciple-tools-data-reporting-provider-azure.zip disciple-tools-data-reporting-provider-azure
       - name: Create Release
         env:
